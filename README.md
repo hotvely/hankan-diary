@@ -1,2 +1,129 @@
-# hankan-diary
-직접 사용하기 편한 캘린더 일정 및 메모 앱을 만들고 있습니다.
+<p align="center">
+  <img src="images/banner.png" alt="한칸일기, 하루 한 칸에 담는 일정과 D-day" width="100%">
+</p>
+
+<p align="center">
+  <b>일정과 기념일, D-day를 한곳에서 보는 한국어 캘린더예요.</b><br>
+  혼자 써도 되고, 부부나 가족처럼 가까운 사람과 함께 써도 돼요.
+</p>
+
+<p align="center">
+  <a href="https://github.com/hotvely/hankan-diary/releases/latest"><b>Windows용 받기</b></a>
+  &nbsp;·&nbsp; <a href="docs/windows.md">설치 안내</a>
+  &nbsp;·&nbsp; <a href="#자주-묻는-질문">자주 묻는 질문</a>
+  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/issues/new/choose">의견 보내기</a>
+</p>
+
+## 어떤 기기에서 쓸 수 있나요?
+
+| 기기 | 지금 상태 | 받는 곳 |
+| :-- | :-- | :-- |
+| **Windows** 10(1809 이상), 11 | ✅ 쓸 수 있어요 | [최신 버전 받기](https://github.com/hotvely/hankan-diary/releases/latest) |
+| **안드로이드** 8.0 이상 | 🛠️ 데모를 준비하고 있어요 | 공개하면 이 페이지에서 알려 드려요 |
+| **iPhone (iOS)** | 📝 계획하고 있어요 | 아직 없어요 |
+| **새 PC 앱** | 📝 계획하고 있어요 | 아직 없어요 |
+
+지금의 Windows 앱은 v0.2.0에서 기능 추가를 마쳤어요. 다음 PC 앱은 모바일 앱을 바탕으로 새로 만들 계획이에요.
+
+## <img src="images/icon-windows.png" alt="" width="28" align="top"> Windows
+
+바탕화면에 두고 쓰는 캘린더예요.
+
+<img src="images/windows.png" alt="일정마다 알림 시각을 고르는 화면과, 화면 오른쪽 아래에 나오는 알림 창" width="720">
+
+- **달력과 목록**: 일정, 여러 날 일정, 반복 일정, 기념일을 D-day와 함께 봐요.
+- **알림**: 3일 전, 1시간 전, 10분 전처럼 일정 하나에 여러 번 알릴 수 있어요. 확인을 누를 때까지 남아 있어요.
+- **한국 달력**: 법정 공휴일, 절기와 복날, 국가 기념일을 골라서 표시해요.
+- **함께 쓰기**: GitHub나 GitLab의 비공개 저장소를 연결하면 다른 PC, 다른 사람과 일정을 함께 써요.
+- **내 취향대로**: 밝은 테마와 어두운 테마, 테마색, 투명도, 글꼴을 바꿀 수 있어요.
+
+### 설치하기
+
+1. [최신 릴리스](https://github.com/hotvely/hankan-diary/releases/latest)의 **Assets**에서 이름이 `setup.exe`로 끝나는 파일을 받으세요.
+2. 받은 파일을 실행하세요. 관리자 권한은 필요 없어요.
+3. 시작 메뉴에서 **한칸일기**를 찾아 여세요.
+
+> [!NOTE]
+> 설치 파일에 디지털 서명이 없어서 "Windows의 PC 보호" 경고가 나올 수 있어요. Windows 11의 스마트 앱 컨트롤이 켜진 PC에서는 설치가 차단돼요. 자세한 내용은 [Windows 설치 안내](docs/windows.md)에 있어요.
+
+## <img src="images/icon-mobile.png" alt="" width="28" align="top"> 안드로이드 (준비 중)
+
+아직 받을 수 없어요. 아래는 만들고 있는 화면이고, 공개할 때는 달라질 수 있어요.
+
+<img src="images/android.png" alt="안드로이드 앱의 달력 화면 네 가지. 네이비, 칸에 제목을 적은 달력, 다크, 강아지가 있는 터미널 테마" width="100%">
+
+- 월간, 주간, 일간으로 바꿔 보는 달력
+- 반복 일정, 알림, D-day
+- 기본, 다크, 파스텔, 터미널 테마와 글꼴 고르기
+- 파일로 백업하고 다시 가져오기
+
+첫 데모의 일정은 휴대폰 안에만 저장돼요. GitHub와 GitLab 연결은 그 뒤에 열 계획이에요.
+
+## 내 일정은 어디에 저장되나요?
+
+- 기본은 **내 기기 안**이에요. 회원 가입이 없고, 한칸일기가 따로 운영하는 서버도 없어요.
+- Windows 앱에서 저장소를 연결하면 **내가 고른 GitHub, GitLab 저장소**에도 저장돼요. 꼭 비공개 저장소를 쓰세요.
+- Windows 앱은 하루에 한 번 이 페이지에 새 버전이 있는지 확인해요. 일정이나 계정 정보는 보내지 않고, 설정에서 끌 수 있어요.
+
+## 자주 묻는 질문
+
+<details>
+<summary><b>파일이 여러 개인데 무엇을 받아야 하나요?</b></summary>
+
+<br>
+
+Windows에서는 `setup.exe`로 끝나는 파일 하나면 돼요. `guide.html`은 사용 안내이고, `Source code`는 GitHub가 자동으로 붙이는 파일이라 받지 않아도 돼요.
+
+</details>
+
+<details>
+<summary><b>새 버전은 어떻게 설치하나요?</b></summary>
+
+<br>
+
+새 설치 파일을 받아 그대로 실행하세요. 지금 앱을 지우지 않아도 되고, 일정과 설정은 남아요. 적다 만 일정이 있으면 먼저 저장하세요.
+
+</details>
+
+<details>
+<summary><b>앱을 지우면 일정도 지워지나요?</b></summary>
+
+<br>
+
+Windows 앱은 지워도 일정과 설정이 PC에 남아요. 일정까지 지우는 방법은 [Windows 설치 안내](docs/windows.md#제거하기)에 있어요.
+
+</details>
+
+<details>
+<summary><b>GitHub를 몰라도 쓸 수 있나요?</b></summary>
+
+<br>
+
+네. 처음 켰을 때 **이 PC에만 저장**을 고르면 계정 없이 바로 쓸 수 있어요. GitHub나 GitLab은 여러 PC에서 쓰거나 다른 사람과 함께 쓸 때만 필요해요.
+
+</details>
+
+<details>
+<summary><b>앱의 소스 코드도 볼 수 있나요?</b></summary>
+
+<br>
+
+이 저장소에는 설치 파일과 안내만 올려요. 앱의 소스 코드는 공개하지 않아요.
+
+</details>
+
+## 의견 보내기
+
+불편한 점이나 바라는 기능은 [의견 보내기](https://github.com/hotvely/hankan-diary/issues/new/choose)에 남겨 주세요. GitHub 계정이 필요해요.
+
+> [!IMPORTANT]
+> 남긴 글과 사진은 누구나 볼 수 있어요. 일정 내용, 이름, 저장소 주소처럼 개인적인 정보는 가리고 올려 주세요.
+
+## 버전 구분
+
+모든 기기의 설치 파일을 [릴리스](https://github.com/hotvely/hankan-diary/releases) 한곳에 올려요. 이름 앞부분을 보면 어떤 기기용인지 알 수 있어요.
+
+| 태그 | 기기 |
+| :-- | :-- |
+| `v0.2.0`처럼 `v`로 시작 | Windows |
+| `mobile-v`로 시작 (준비 중) | 안드로이드 데모. **Pre-release**로 표시해요 |

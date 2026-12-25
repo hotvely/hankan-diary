@@ -1,0 +1,32 @@
+name: 문제 알리기
+description: 앱이 멈추거나, 생각한 것과 다르게 움직일 때
+title: "[문제] "
+body:
+  - type: markdown
+    attributes:
+      value: 이 글은 누구나 볼 수 있어요. 일정 내용, 이름, 저장소 주소 같은 개인정보는 가려 주세요.
+  - type: dropdown
+    id: device
+    attributes:
+      label: 어떤 기기에서 쓰셨나요?
+      options:
+        - Windows
+        - 안드로이드
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 앱 버전은 무엇인가요?
+      placeholder: "예: 0.2.0"
+  - type: textarea
+    id: what
+    attributes:
+      label: 무엇을 했을 때 어떻게 됐나요?
+      placeholder: "예: 일정을 저장하고 달을 넘겼더니 목록이 비어 보였어요."
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: 더 알려 주실 내용이나 화면 사진이 있나요?

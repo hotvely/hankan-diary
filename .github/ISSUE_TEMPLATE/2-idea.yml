@@ -1,0 +1,25 @@
+name: 바라는 기능
+description: 있으면 좋겠다고 생각한 기능이나 개선할 점
+title: "[제안] "
+body:
+  - type: markdown
+    attributes:
+      value: 이 글은 누구나 볼 수 있어요. 일정 내용, 이름 같은 개인정보는 적지 말아 주세요.
+  - type: dropdown
+    id: device
+    attributes:
+      label: 어떤 기기에 필요한가요?
+      multiple: true
+      options:
+        - Windows 또는 새 PC 앱
+        - 안드로이드
+        - iPhone
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 어떤 기능이 있으면 좋을까요?
+      description: 어떤 때 필요했는지 함께 적어 주시면 이해하기 쉬워요.
+    validations:
+      required: true
