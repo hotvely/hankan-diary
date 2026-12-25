@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- 초대장과 참여 요청 링크를 여는 페이지. 다른 곳에서 불러오는 것과 방문 기록 수집이 없다. 스타일이나 스크립트를 고치면 아래 지문도 바꿔야 한다. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Myq60drBL085474r63i/D4ladliLDClCBptvqfzJNTM='; script-src 'sha256-fIEUKfcKwOQcz6wPnACMG6aRydV3/pyhSvIEYvGpI9A='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Myq60drBL085474r63i/D4ladliLDClCBptvqfzJNTM='; script-src 'sha256-Nak+dsKPlBPhU+wr6lNa3fVOKIl1OQYWO7LUMIqEVjE='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -59,12 +59,12 @@ h2.gap{margin-top:20px}
     try {
       const raw = atob(found[4].replace(/-/g, '+').replace(/_/g, '/')), parts = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(raw, (one) => one.charCodeAt(0))));
       const login = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/;
-      if (!Array.isArray(parts) || parts[0] !== 1 || !/^[2-9a-z]{16}$/.test(parts[1])) return null;
+      if (!Array.isArray(parts) || (parts[0] !== 1 && !(parts[0] === 2 && found[3] === 'invite')) || !/^[2-9a-z]{16}$/.test(parts[1])) return null;
       if (found[3] === 'join') return parts.length === 3 && login.test(parts[2]) ? { code: found[2], none: !!found[1], join: true, who: parts[2] } : null;
-      const [who, repo, more] = String(parts[2]).split('/'), name = parts[4];
-      if (parts.length !== 6 || more !== undefined || !login.test(who) || !/^[A-Za-z0-9._-]+$/.test(repo)) return null;
+      const [who, repo, more] = String(parts[2]).split('/'), name = parts[4], direct = parts[0] === 2;
+      if (parts.length !== (direct ? 7 : 6) || (direct && !/^ghu_[A-Za-z0-9_]{16,800}$/.test(parts[6])) || more !== undefined || !login.test(who) || !/^[A-Za-z0-9._-]+$/.test(repo)) return null;
       if (typeof name !== 'string' || !name.trim() || name.length > 20 || /[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/.test(name) || !Number.isInteger(parts[5])) return null;
-      return { code: found[2], none: !!found[1], join: false, who, name: name.trim(), until: new Date(parts[5] * 60000) };
+      return { code: found[2], none: !!found[1], join: false, direct, who, name: name.trim(), until: new Date(parts[5] * 60000) };
     } catch (_) {
       return null;
     }
@@ -74,7 +74,8 @@ h2.gap{margin-top:20px}
   const go = (to) => { location.href = to; };
   const outside = (got) => 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href.split('#')[0] + '#' + got.code);
   const show = () => {
-    const got = read(), old = got && !got.join && !(got.until > new Date());
+    const got = read(), past = got && !got.join && !(got.until > new Date()), old = past && !got.direct;
+    // 열쇠가 든 초대장의 기한은 GitHub가 정확히 알려 준다. 휴대폰 시각이 틀렸을 수 있어 지난 것으로 보여도 열 수는 있게 둔다.
     at('open').hidden = at('copy').hidden = at('help').hidden = !got || old;
     at('none').hidden = !got || !got.none;
     at('browser').hidden = !kakao || !got || old;
@@ -86,7 +87,8 @@ h2.gap{margin-top:20px}
     }
     say('title', got.join ? got.who + ' 님이 참여를 요청했어요' : "'" + got.name + "' 공간에 초대받았어요");
     say('about', got.join ? '한칸일기에서 아이디를 확인하고 승인해 주세요.' : '초대한 사람: GitHub 아이디 ' + got.who);
-    say('note', old ? '기한이 지난 초대장이에요. 새로 보내 달라고 해 주세요.' : got.join ? '초대장을 보낸 휴대폰에서 열어 주세요.' : (got.until.getMonth() + 1) + '월 ' + got.until.getDate() + '일까지 쓸 수 있어요. 아는 사람이 보낸 초대인지 확인해 주세요.');
+    const until = got.until && (got.until.getMonth() + 1) + '월 ' + got.until.getDate() + '일' + (got.direct ? ' ' + got.until.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' }) : '');
+    say('note', past ? '기한이 지난 초대장이에요. 새 초대장을 보내 달라고 해 주세요.' : got.join ? '초대장을 보낸 휴대폰에서 열어 주세요.' : until + '까지 쓸 수 있어요. 아는 사람이 보낸 초대인지 확인해 주세요.');
     const back = location.href.split('#')[0] + '#none.' + got.code;
     at('browser').href = outside(got);
     at('open').href = kakao ? 'hankan-diary://open/' + got.code : 'intent://open/' + got.code + '#Intent;scheme=hankan-diary;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
