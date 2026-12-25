@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 초대장과 참여 요청 링크를 여는 페이지. 다른 곳에서 불러오는 것과 방문 기록 수집이 없다. 스타일이나 스크립트를 고치면 아래 지문도 바꿔야 한다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-t1bquUG09rR2+kynH4WBf/dDTKJoqAhlnKXTXsgDDxE='; script-src 'sha256-Qi0lxbUbS6DKiLYiWNAWpPwL8jvFRgyp5Jkj7rCtwmM='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="한칸일기 초대">
+<meta property="og:description" content="눌러서 한칸일기에서 열어 주세요.">
+<title>한칸일기 초대</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f8;--card:#fff;--text:#162039;--faint:#5b6477;--main:#1b2b4b;--on:#fff;--edge:#d5d9e2}
+@media(prefers-color-scheme:dark){:root{--bg:#11151d;--card:#1b212c;--text:#eef1f7;--faint:#a5aec0;--main:#dfe7f8;--on:#162039;--edge:#3a4354}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{width:100%;max-width:440px;padding:28px 24px;border-radius:24px;background:var(--card)}
+.app{margin:0;color:var(--faint);font-size:14px}
+h1{margin:4px 0 8px;font-size:24px;line-height:1.35}
+p{margin:0 0 8px}
+.faint{color:var(--faint);font-size:15px}
+a.button,button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:12px;padding:8px 16px;border:1px solid var(--edge);border-radius:16px;background:none;color:var(--text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+a.button.main{margin-top:20px;border-color:transparent;background:var(--main);color:var(--on)}
+:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
+section{margin-top:24px;padding-top:20px;border-top:1px solid var(--edge)}
+h2{margin:0 0 4px;font-size:16px}
+h2.gap{margin-top:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="app">한칸일기</p>
+<h1 id="title">한칸일기 초대</h1>
+<p id="about">이 페이지를 쓰려면 JavaScript를 켜 주세요.</p>
+<p id="note" class="faint"></p>
+<p id="none" role="status" hidden><b>한칸일기를 열지 못했어요.</b> 앱을 설치하고 한 번 연 뒤 다시 눌러 주세요.</p>
+<a id="open" class="button main" hidden>한칸일기에서 열기</a>
+<button id="copy" type="button" hidden>메시지 복사</button>
+<p id="copied" class="faint" role="status"></p>
+<section id="help" hidden>
+<h2>앱이 없나요?</h2>
+<p class="faint">안드로이드 휴대폰에서 쓸 수 있어요. 설치한 뒤 앱을 한 번 열고, 이 링크를 다시 눌러 주세요.</p>
+<a class="button" href="https://github.com/hotvely/hankan-diary/releases">한칸일기 받기</a>
+<h2 class="gap">눌러도 열리지 않나요?</h2>
+<p class="faint">카카오톡 같은 앱 안에서는 열리지 않을 수 있어요. 메뉴에서 다른 브라우저로 열거나, 메시지를 복사해 한칸일기에 붙여 넣어 주세요.</p>
+</section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const at = (id) => document.getElementById(id), say = (id, text) => { at(id).textContent = text; };
+  // 초대 정보는 주소의 # 뒤에만 있어 서버로 가지 않는다. 모양을 모두 확인하고 글자로만 보여 준다.
+  const read = () => {
+    const found = /^#(none\.)?(hankan-(invite|join)-([A-Za-z0-9_-]{20,1500}))$/.exec(location.hash);
+    if (!found) return null;
+    try {
+      const raw = atob(found[4].replace(/-/g, '+').replace(/_/g, '/')), parts = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(raw, (one) => one.charCodeAt(0))));
+      const login = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/;
+      if (!Array.isArray(parts) || parts[0] !== 1 || !/^[2-9a-z]{16}$/.test(parts[1])) return null;
+      if (found[3] === 'join') return parts.length === 3 && login.test(parts[2]) ? { code: found[2], none: !!found[1], join: true, who: parts[2] } : null;
+      const [who, repo, more] = String(parts[2]).split('/'), name = parts[4];
+      if (parts.length !== 6 || more !== undefined || !login.test(who) || !/^[A-Za-z0-9._-]+$/.test(repo)) return null;
+      if (typeof name !== 'string' || !name.trim() || name.length > 20 || /[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/.test(name) || !Number.isInteger(parts[5])) return null;
+      return { code: found[2], none: !!found[1], join: false, who, name: name.trim(), until: new Date(parts[5] * 60000) };
+    } catch (_) {
+      return null;
+    }
+  };
+  const show = () => {
+    const got = read(), old = got && !got.join && !(got.until > new Date());
+    at('open').hidden = at('copy').hidden = at('help').hidden = !got || old;
+    at('none').hidden = !got || !got.none;
+    if (!got) {
+      say('title', '초대 정보를 읽을 수 없어요');
+      say('about', '링크가 잘렸을 수 있어요. 받은 메시지의 링크를 다시 눌러 주세요.');
+      say('note', '');
+      return;
+    }
+    say('title', got.join ? got.who + ' 님이 참여를 요청했어요' : "'" + got.name + "' 공간에 초대받았어요");
+    say('about', got.join ? '한칸일기에서 아이디를 확인하고 승인해 주세요.' : '초대한 사람: GitHub 아이디 ' + got.who);
+    say('note', old ? '기한이 지난 초대장이에요. 새로 보내 달라고 해 주세요.' : got.join ? '초대장을 보낸 휴대폰에서 열어 주세요.' : (got.until.getMonth() + 1) + '월 ' + got.until.getDate() + '일까지 쓸 수 있어요. 아는 사람이 보낸 초대인지 확인해 주세요.');
+    const back = location.href.split('#')[0] + '#none.' + got.code;
+    at('open').href = 'intent://open/' + got.code + '#Intent;scheme=hankan-diary;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+  };
+  at('copy').addEventListener('click', async () => {
+    const got = read();
+    if (!got) return;
+    const text = location.href.split('#')[0] + '#' + got.code;
+    let done = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      done = true;
+    } catch (_) {
+      const box = document.createElement('textarea');
+      box.value = text;
+      document.body.append(box);
+      box.select();
+      done = document.execCommand('copy');
+      box.remove();
+    }
+    say('copied', done ? (got.join ? '복사했어요. 한칸일기에서 공간을 누르고 함께 쓰는 사람, 받은 요청에 붙여 넣어 주세요.' : '복사했어요. 한칸일기의 공간 추가에서 초대를 받았어요를 누르고 붙여 넣어 주세요.') : '복사하지 못했어요. 받은 메시지를 통째로 복사해 주세요.');
+  });
+  addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
