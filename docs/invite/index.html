@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- 초대장과 참여 요청 링크를 여는 페이지. 다른 곳에서 불러오는 것과 방문 기록 수집이 없다. 스타일이나 스크립트를 고치면 아래 지문도 바꿔야 한다. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-t1bquUG09rR2+kynH4WBf/dDTKJoqAhlnKXTXsgDDxE='; script-src 'sha256-Qi0lxbUbS6DKiLYiWNAWpPwL8jvFRgyp5Jkj7rCtwmM='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Myq60drBL085474r63i/D4ladliLDClCBptvqfzJNTM='; script-src 'sha256-fIEUKfcKwOQcz6wPnACMG6aRydV3/pyhSvIEYvGpI9A='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -21,7 +21,7 @@ h1{margin:4px 0 8px;font-size:24px;line-height:1.35}
 p{margin:0 0 8px}
 .faint{color:var(--faint);font-size:15px}
 a.button,button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:12px;padding:8px 16px;border:1px solid var(--edge);border-radius:16px;background:none;color:var(--text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
-a.button.main{margin-top:20px;border-color:transparent;background:var(--main);color:var(--on)}
+a.button.main,button.main{margin-top:20px;border-color:transparent;background:var(--main);color:var(--on)}
 :focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
 section{margin-top:24px;padding-top:20px;border-top:1px solid var(--edge)}
 h2{margin:0 0 4px;font-size:16px}
@@ -37,6 +37,7 @@ h2.gap{margin-top:20px}
 <p id="note" class="faint"></p>
 <p id="none" role="status" hidden><b>한칸일기를 열지 못했어요.</b> 앱을 설치하고 한 번 연 뒤 다시 눌러 주세요.</p>
 <a id="open" class="button main" hidden>한칸일기에서 열기</a>
+<a id="browser" class="button" hidden>다른 브라우저로 열기</a>
 <button id="copy" type="button" hidden>메시지 복사</button>
 <p id="copied" class="faint" role="status"></p>
 <section id="help" hidden>
@@ -44,7 +45,7 @@ h2.gap{margin-top:20px}
 <p class="faint">안드로이드 휴대폰에서 쓸 수 있어요. 설치한 뒤 앱을 한 번 열고, 이 링크를 다시 눌러 주세요.</p>
 <a class="button" href="https://github.com/hotvely/hankan-diary/releases">한칸일기 받기</a>
 <h2 class="gap">눌러도 열리지 않나요?</h2>
-<p class="faint">카카오톡 같은 앱 안에서는 열리지 않을 수 있어요. 메뉴에서 다른 브라우저로 열거나, 메시지를 복사해 한칸일기에 붙여 넣어 주세요.</p>
+<p class="faint">카카오톡 같은 앱 안에서는 열리지 않을 수 있어요. 다른 브라우저로 연 뒤 한칸일기에서 열기를 한 번 더 누르거나, 메시지를 복사해 한칸일기에 붙여 넣어 주세요.</p>
 </section>
 </main>
 <script>
@@ -68,10 +69,15 @@ h2.gap{margin-top:20px}
       return null;
     }
   };
+  // 메신저 안의 브라우저는 앱을 열지 못할 수 있다. 카카오톡은 휴대폰의 기본 브라우저로 넘길 수 있다.
+  const kakao = /KAKAOTALK/i.test(navigator.userAgent), inside = kakao || /; wv\)|NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+  const go = (to) => { location.href = to; };
+  const outside = (got) => 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href.split('#')[0] + '#' + got.code);
   const show = () => {
     const got = read(), old = got && !got.join && !(got.until > new Date());
     at('open').hidden = at('copy').hidden = at('help').hidden = !got || old;
     at('none').hidden = !got || !got.none;
+    at('browser').hidden = !kakao || !got || old;
     if (!got) {
       say('title', '초대 정보를 읽을 수 없어요');
       say('about', '링크가 잘렸을 수 있어요. 받은 메시지의 링크를 다시 눌러 주세요.');
@@ -82,8 +88,30 @@ h2.gap{margin-top:20px}
     say('about', got.join ? '한칸일기에서 아이디를 확인하고 승인해 주세요.' : '초대한 사람: GitHub 아이디 ' + got.who);
     say('note', old ? '기한이 지난 초대장이에요. 새로 보내 달라고 해 주세요.' : got.join ? '초대장을 보낸 휴대폰에서 열어 주세요.' : (got.until.getMonth() + 1) + '월 ' + got.until.getDate() + '일까지 쓸 수 있어요. 아는 사람이 보낸 초대인지 확인해 주세요.');
     const back = location.href.split('#')[0] + '#none.' + got.code;
-    at('open').href = 'intent://open/' + got.code + '#Intent;scheme=hankan-diary;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+    at('browser').href = outside(got);
+    at('open').href = kakao ? 'hankan-diary://open/' + got.code : 'intent://open/' + got.code + '#Intent;scheme=hankan-diary;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
   };
+  // 카카오톡에서 눌렀는데 앱으로 넘어가지 않으면 같은 페이지를 기본 브라우저로 연다.
+  at('open').addEventListener('click', (event) => {
+    const got = read();
+    if (!kakao || !got) return;
+    event.preventDefault();
+    let left = false;
+    const gone = () => { left = true; }, began = Date.now();
+    for (const name of ['pagehide', 'blur']) addEventListener(name, gone, { once: true });
+    document.addEventListener('visibilitychange', gone, { once: true });
+    setTimeout(() => {
+      for (const name of ['pagehide', 'blur']) removeEventListener(name, gone);
+      document.removeEventListener('visibilitychange', gone);
+      if (!left && !document.hidden && Date.now() - began < 2500) go(outside(got));
+    }, 1300);
+    go('hankan-diary://open/' + got.code);
+  });
+  if (inside && !kakao) {
+    at('open').before(at('copy'));
+    at('copy').className = 'main';
+    at('open').className = 'button';
+  }
   at('copy').addEventListener('click', async () => {
     const got = read();
     if (!got) return;
