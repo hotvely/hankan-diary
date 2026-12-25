@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/hotvely/hankan-diary/releases/latest"><b>Windows용 받기</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.1.0"><b>안드로이드용 받기</b></a>
   &nbsp;·&nbsp; <a href="docs/windows.md">설치 안내</a>
   &nbsp;·&nbsp; <a href="#자주-묻는-질문">자주 묻는 질문</a>
   &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/issues/new/choose">의견 보내기</a>
@@ -19,7 +20,7 @@
 | 기기 | 지금 상태 | 받는 곳 |
 | :-- | :-- | :-- |
 | **Windows** 10(1809 이상), 11 | ✅ 쓸 수 있어요 | [최신 버전 받기](https://github.com/hotvely/hankan-diary/releases/latest) |
-| **안드로이드** 8.0 이상 | 🛠️ 데모를 준비하고 있어요 | 공개하면 이 페이지에서 알려 드려요 |
+| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 (첫 버전) | [모바일 0.1.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.1.0) |
 | **iPhone (iOS)** | 📝 계획하고 있어요 | 아직 없어요 |
 | **새 PC 앱** | 📝 계획하고 있어요 | 아직 없어요 |
 
@@ -46,9 +47,9 @@
 > [!NOTE]
 > 설치 파일에 디지털 서명이 없어서 "Windows의 PC 보호" 경고가 나올 수 있어요. Windows 11의 스마트 앱 컨트롤이 켜진 PC에서는 설치가 차단돼요. 자세한 내용은 [Windows 설치 안내](docs/windows.md)에 있어요.
 
-## <img src="images/icon-mobile.png" alt="" width="28" align="top"> 안드로이드 (준비 중)
+## <img src="images/icon-mobile.png" alt="" width="28" align="top"> 안드로이드
 
-아직 받을 수 없어요. 아래는 만들고 있는 화면이고, 공개할 때는 달라질 수 있어요.
+휴대폰에서 쓰는 첫 버전이에요. Google Play에는 아직 없고, 이곳에서 파일을 받아 설치해요.
 
 <img src="images/android.png" alt="안드로이드 앱의 달력 화면 네 가지. 네이비, 칸에 제목을 적은 달력, 다크, 강아지가 있는 터미널 테마" width="100%">
 
@@ -56,13 +57,26 @@
 - 반복 일정, 알림, D-day
 - 기본, 다크, 파스텔, 터미널 테마와 글꼴 고르기
 - 파일로 백업하고 다시 가져오기
+- 아래로 당겨서 바로 동기화
 
-첫 데모의 일정은 휴대폰 안에만 저장돼요. GitHub와 GitLab 연결은 그 뒤에 열 계획이에요.
+**다른 기기, 다른 사람과 함께 쓰기**
+
+GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신저로 초대장을 보내면 받은 사람도 GitHub로 로그인하고 "참여하기"를 눌러 함께 쓸 수 있어요. 초대장은 약 8시간 동안 쓸 수 있어요. 그동안은 초대장을 가진 사람이 공간에 들어올 수 있으니, 함께 쓸 사람에게만 보내세요. GitLab 연결은 준비하고 있어요.
+
+### 설치하기
+
+1. 휴대폰에서 [모바일 0.1.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.1.0)의 **Assets**에 있는 `.apk` 파일을 받으세요.
+2. 받은 파일을 여세요. 안내가 나오면 파일을 연 앱에 설치를 허용하세요.
+3. 설치가 끝나면 **한칸일기**를 여세요.
+
+> [!NOTE]
+> 마켓을 거치지 않은 앱이라 보안 경고가 나올 수 있어요. 이 페이지에서 받은 파일인지 확인하고 설치하세요.
 
 ## 내 일정은 어디에 저장되나요?
 
 - 기본은 **내 기기 안**이에요. 회원 가입이 없고, 한칸일기가 따로 운영하는 서버도 없어요.
-- Windows 앱에서 저장소를 연결하면 **내가 고른 GitHub, GitLab 저장소**에도 저장돼요. 꼭 비공개 저장소를 쓰세요.
+- 저장소를 연결하면 **내 GitHub 저장소**에도 저장돼요. Windows 앱에서는 GitLab도 쓸 수 있어요. 꼭 비공개 저장소를 쓰세요.
+- 안드로이드에서 Google 백업을 켜 두었다면 일정이 그 백업에 들어갈 수 있어요. 로그인 정보는 들어가지 않아요.
 - Windows 앱은 하루에 한 번 이 페이지에 새 버전이 있는지 확인해요. 일정이나 계정 정보는 보내지 않고, 설정에서 끌 수 있어요.
 
 ## 자주 묻는 질문
@@ -72,7 +86,7 @@
 
 <br>
 
-Windows에서는 `setup.exe`로 끝나는 파일 하나면 돼요. `guide.html`은 사용 안내이고, `Source code`는 GitHub가 자동으로 붙이는 파일이라 받지 않아도 돼요.
+Windows에서는 `setup.exe`로 끝나는 파일, 안드로이드에서는 `.apk` 파일 하나면 돼요. `guide.html`은 사용 안내이고, `Source code`는 GitHub가 자동으로 붙이는 파일이라 받지 않아도 돼요.
 
 </details>
 
@@ -81,7 +95,7 @@ Windows에서는 `setup.exe`로 끝나는 파일 하나면 돼요. `guide.html`�
 
 <br>
 
-새 설치 파일을 받아 그대로 실행하세요. 지금 앱을 지우지 않아도 되고, 일정과 설정은 남아요. 적다 만 일정이 있으면 먼저 저장하세요.
+새 설치 파일을 받아 그대로 실행하세요. 안드로이드도 새 `.apk`를 받아 지금 앱 위에 설치하면 돼요. 지금 앱을 지우지 않아도 되고, 일정과 설정은 남아요. 적다 만 일정이 있으면 먼저 저장하세요.
 
 </details>
 
@@ -92,6 +106,8 @@ Windows에서는 `setup.exe`로 끝나는 파일 하나면 돼요. `guide.html`�
 
 Windows 앱은 지워도 일정과 설정이 PC에 남아요. 일정까지 지우는 방법은 [Windows 설치 안내](docs/windows.md#제거하기)에 있어요.
 
+**안드로이드 앱은 지우면 휴대폰 안의 일정도 함께 지워져요.** 먼저 설정의 백업에서 파일로 내보내세요. GitHub 저장소에 올린 일정은 남아요.
+
 </details>
 
 <details>
@@ -99,7 +115,7 @@ Windows 앱은 지워도 일정과 설정이 PC에 남아요. 일정까지 지�
 
 <br>
 
-네. 처음 켰을 때 **이 PC에만 저장**을 고르면 계정 없이 바로 쓸 수 있어요. GitHub나 GitLab은 여러 PC에서 쓰거나 다른 사람과 함께 쓸 때만 필요해요.
+네. 처음 켰을 때 Windows에서는 **이 PC에만 저장**, 안드로이드에서는 **이 휴대폰만**을 고르면 계정 없이 바로 쓸 수 있어요. GitHub나 GitLab은 여러 기기에서 쓰거나 다른 사람과 함께 쓸 때만 필요해요.
 
 </details>
 
@@ -126,4 +142,4 @@ Windows 앱은 지워도 일정과 설정이 PC에 남아요. 일정까지 지�
 | 태그 | 기기 |
 | :-- | :-- |
 | `v0.2.0`처럼 `v`로 시작 | Windows |
-| `mobile-v`로 시작 (준비 중) | 안드로이드 데모. **Pre-release**로 표시해요 |
+| `mobile-v0.1.0`처럼 `mobile-v`로 시작 | 안드로이드 |
