@@ -9,8 +9,9 @@
 
 <p align="center">
   <a href="https://github.com/hotvely/hankan-diary/releases/latest"><b>Windows용 받기</b></a>
-  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.1.0"><b>안드로이드용 받기</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.0"><b>안드로이드용 받기</b></a>
   &nbsp;·&nbsp; <a href="docs/windows.md">설치 안내</a>
+  &nbsp;·&nbsp; <a href="#업데이트-이력">업데이트 이력</a>
   &nbsp;·&nbsp; <a href="#자주-묻는-질문">자주 묻는 질문</a>
   &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/issues/new/choose">의견 보내기</a>
 </p>
@@ -20,7 +21,7 @@
 | 기기 | 지금 상태 | 받는 곳 |
 | :-- | :-- | :-- |
 | **Windows** 10(1809 이상), 11 | ✅ 쓸 수 있어요 | [최신 버전 받기](https://github.com/hotvely/hankan-diary/releases/latest) |
-| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 (첫 버전) | [모바일 0.1.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.1.0) |
+| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.2.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.0) |
 | **iPhone (iOS)** | 📝 계획하고 있어요 | 아직 없어요 |
 | **새 PC 앱** | 📝 계획하고 있어요 | 아직 없어요 |
 
@@ -49,13 +50,14 @@
 
 ## <img src="images/icon-mobile.png" alt="" width="28" align="top"> 안드로이드
 
-휴대폰에서 쓰는 첫 버전이에요. Google Play에는 아직 없고, 이곳에서 파일을 받아 설치해요.
+휴대폰에서 쓰는 캘린더예요. Google Play에는 아직 없고, 이곳에서 파일을 받아 설치해요.
 
-<img src="images/android.png" alt="안드로이드 앱의 달력 화면 네 가지. 네이비, 칸에 제목을 적은 달력, 다크, 강아지가 있는 터미널 테마" width="100%">
+<img src="images/android.png" alt="안드로이드 앱의 달력 화면 네 가지. 기본, 코기네 눈 오는 날, 장미 정원, 달이 차는 밤 테마" width="100%">
 
 - 월간, 주간, 일간으로 바꿔 보는 달력
 - 반복 일정, 알림, D-day
-- 기본, 다크, 파스텔, 터미널 테마와 글꼴 고르기
+- 단색 테마 네 개와 그림 테마 다섯 개, 글꼴 고르기
+- 날짜 자리와 일정 표시를 고르는 달력 모양
 - 파일로 백업하고 다시 가져오기
 - 아래로 당겨서 바로 동기화
 
@@ -65,12 +67,24 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 ### 설치하기
 
-1. 휴대폰에서 [모바일 0.1.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.1.0)의 **Assets**에 있는 `.apk` 파일을 받으세요.
+1. 휴대폰에서 [모바일 0.2.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.0)의 **Assets**에 있는 `.apk` 파일을 받으세요.
 2. 받은 파일을 여세요. 안내가 나오면 파일을 연 앱에 설치를 허용하세요.
 3. 설치가 끝나면 **한칸일기**를 여세요.
 
 > [!NOTE]
 > 마켓을 거치지 않은 앱이라 보안 경고가 나올 수 있어요. 이 페이지에서 받은 파일인지 확인하고 설치하세요.
+
+## 업데이트 이력
+
+버전을 누르면 달라진 점과 받을 파일을 볼 수 있어요.
+
+| 날짜 | 기기 | 버전 | 달라진 점 |
+| :-- | :-- | :-- | :-- |
+| 2026-12-26 | 안드로이드 | [모바일 0.2.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.0) | 그림 테마 다섯 개, 큰 달력으로 시작, 달력 모양 고르기 |
+| 2026-12-26 | 안드로이드 | [모바일 0.1.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.1.0) | 안드로이드 첫 버전 |
+| 2026-12-24 | Windows | [v0.2.0](https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0) | 일정 알림, 일정 복제 |
+| 2026-12-24 | Windows | [v0.1.1](https://github.com/hotvely/hankan-diary/releases/tag/v0.1.1) | 달 넘기기와 저장이 빨라짐, 되돌리기 아이콘 |
+| 2026-12-24 | Windows | [v0.1.0](https://github.com/hotvely/hankan-diary/releases/tag/v0.1.0) | Windows 첫 버전 |
 
 ## 내 일정은 어디에 저장되나요?
 
@@ -142,4 +156,4 @@ Windows 앱은 지워도 일정과 설정이 PC에 남아요. 일정까지 지�
 | 태그 | 기기 |
 | :-- | :-- |
 | `v0.2.0`처럼 `v`로 시작 | Windows |
-| `mobile-v0.1.0`처럼 `mobile-v`로 시작 | 안드로이드 |
+| `mobile-v0.2.0`처럼 `mobile-v`로 시작 | 안드로이드 |
