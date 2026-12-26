@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hotvely/hankan-diary/releases/latest"><b>Windows용 받기</b></a>
-  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.1"><b>안드로이드용 받기</b></a>
+  <a href="https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0"><b>Windows용 받기</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.2"><b>안드로이드용 받기</b></a>
   &nbsp;·&nbsp; <a href="docs/windows.md">설치 안내</a>
   &nbsp;·&nbsp; <a href="#업데이트-이력">업데이트 이력</a>
   &nbsp;·&nbsp; <a href="#자주-묻는-질문">자주 묻는 질문</a>
@@ -20,12 +20,12 @@
 
 | 기기 | 지금 상태 | 받는 곳 |
 | :-- | :-- | :-- |
-| **Windows** 10(1809 이상), 11 | ✅ 쓸 수 있어요 | [최신 버전 받기](https://github.com/hotvely/hankan-diary/releases/latest) |
-| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.2.1 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.1) |
+| **Windows** 10(1809 이상), 11 | ✅ 쓸 수 있어요 | [Windows v0.2.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0) |
+| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.2.2 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.2) |
 | **iPhone (iOS)** | 📝 계획하고 있어요 | 아직 없어요 |
 | **새 PC 앱** | 📝 계획하고 있어요 | 아직 없어요 |
 
-지금의 Windows 앱은 v0.2.0에서 기능 추가를 마쳤어요. 다음 PC 앱은 모바일 앱을 바탕으로 새로 만들 계획이에요.
+지금의 Windows 앱은 v0.2.0이 마지막 버전이고, 더는 업데이트하지 않아요. 다음 PC 앱은 모바일 앱을 바탕으로 새로 만들 계획이에요.
 
 ## <img src="images/icon-windows.png" alt="" width="28" align="top"> Windows
 
@@ -41,7 +41,7 @@
 
 ### 설치하기
 
-1. [최신 릴리스](https://github.com/hotvely/hankan-diary/releases/latest)의 **Assets**에서 이름이 `setup.exe`로 끝나는 파일을 받으세요.
+1. [Windows v0.2.0](https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0)의 **Assets**에서 이름이 `setup.exe`로 끝나는 파일을 받으세요.
 2. 받은 파일을 실행하세요. 관리자 권한은 필요 없어요.
 3. 시작 메뉴에서 **한칸일기**를 찾아 여세요.
 
@@ -67,7 +67,7 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 ### 설치하기
 
-1. 휴대폰에서 [모바일 0.2.1](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.1)의 **Assets**에 있는 `.apk` 파일을 받으세요.
+1. 휴대폰에서 [모바일 0.2.2](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.2)의 **Assets**에 있는 `.apk` 파일을 받으세요.
 2. 받은 파일을 여세요. 안내가 나오면 파일을 연 앱에 설치를 허용하세요.
 3. 설치가 끝나면 **한칸일기**를 여세요.
 
@@ -80,6 +80,7 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 | 날짜 | 기기 | 버전 | 달라진 점 |
 | :-- | :-- | :-- | :-- |
+| 2026-12-26 | 안드로이드 | [모바일 0.2.2](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.2) | 처음 한 번만 하는 GitHub 준비, 보관함을 만들지 못하면 자동으로 다시 하기, 새로 설치하면 "개인" 공간 하나로 시작 |
 | 2026-12-26 | 안드로이드 | [모바일 0.2.1](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.1) | 로그인하면 허락까지 이어 열기, 새 보관함을 앱에서 만들기 |
 | 2026-12-26 | 안드로이드 | [모바일 0.2.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.0) | 그림 테마 다섯 개, 큰 달력으로 시작, 달력 모양 고르기 |
 | 2026-12-26 | 안드로이드 | [모바일 0.1.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.1.0) | 안드로이드 첫 버전 |
