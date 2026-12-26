@@ -6,7 +6,7 @@ Windows 10(1809 이상)과 11에서 쓸 수 있어요.
 
 ## 설치하기
 
-1. [최신 릴리스](https://github.com/hotvely/hankan-diary/releases/latest)의 **Assets**에서 이름이 `setup.exe`로 끝나는 파일을 받으세요.
+1. [Windows v0.2.0](https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0)의 **Assets**에서 이름이 `setup.exe`로 끝나는 파일을 받으세요.
 2. 받은 파일을 실행하세요. 관리자 권한은 필요 없어요.
 3. 시작 메뉴에서 **한칸일기**를 찾아 여세요.
 
