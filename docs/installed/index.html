@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- GitHub App의 Setup URL. 앱을 허락한 사람을 한칸일기로 돌려보낸다. 다른 곳에서 불러오는 것과 방문 기록 수집이 없다. tools/make-installed-page.py로 만든다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Myq60drBL085474r63i/D4ladliLDClCBptvqfzJNTM='; script-src 'sha256-BIIwaX3lgPtiRl60Tr071Wzq7D+Ksaij7h0U4vDro40='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>한칸일기로 돌아가기</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f8;--card:#fff;--text:#162039;--faint:#5b6477;--main:#1b2b4b;--on:#fff;--edge:#d5d9e2}
+@media(prefers-color-scheme:dark){:root{--bg:#11151d;--card:#1b212c;--text:#eef1f7;--faint:#a5aec0;--main:#dfe7f8;--on:#162039;--edge:#3a4354}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{width:100%;max-width:440px;padding:28px 24px;border-radius:24px;background:var(--card)}
+.app{margin:0;color:var(--faint);font-size:14px}
+h1{margin:4px 0 8px;font-size:24px;line-height:1.35}
+p{margin:0 0 8px}
+.faint{color:var(--faint);font-size:15px}
+a.button,button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:12px;padding:8px 16px;border:1px solid var(--edge);border-radius:16px;background:none;color:var(--text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+a.button.main,button.main{margin-top:20px;border-color:transparent;background:var(--main);color:var(--on)}
+:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
+section{margin-top:24px;padding-top:20px;border-top:1px solid var(--edge)}
+h2{margin:0 0 4px;font-size:16px}
+h2.gap{margin-top:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="app">한칸일기</p>
+<h1 id="title">한칸일기로 돌아가 주세요</h1>
+<p id="about">휴대폰에서 한칸일기를 열면 하던 일이 이어져요.</p>
+<p id="note" class="faint"></p>
+<p id="none" role="status" hidden><b>한칸일기를 열지 못했어요.</b> 휴대폰에서 한칸일기를 직접 열어 주세요.</p>
+<a id="open" class="button main" hidden>한칸일기로 돌아가기</a>
+</main>
+<script>
+(() => {
+  'use strict';
+  const at = (id) => document.getElementById(id), say = (id, text) => { at(id).textContent = text; };
+  // GitHub가 붙인 값 가운데 어느 앱에서 왔는지(state)만 본다. 설치 번호는 읽지 않고, 주소에서도 바로 지운다.
+  const state = new URLSearchParams(location.search).get('state'), failed = location.hash === '#none';
+  const here = location.href.split(/[?#]/)[0];
+  try {
+    history.replaceState(null, '', here + (state ? '?state=' + encodeURIComponent(state.slice(0, 20)) : ''));
+  } catch (_) {
+    // 주소를 바꾸지 못해도 돌아가는 데는 문제가 없다.
+  }
+  // state가 없으면 0.2.0까지의 앱이거나 GitHub 설정에서 바꾼 것이다. 그 앱들은 이 주소를 로그인으로 알고 오류를 보이므로 단추 대신 글로 안내한다.
+  if (!state) {
+    say('about', '휴대폰에서 한칸일기로 돌아가 주세요. 하던 일이 이어져요.');
+    say('note', '이 창은 닫아도 돼요.');
+    return;
+  }
+  const scheme = state === 'trial' ? 'com.hotvely.hankan.trial' : 'com.hotvely.hankandiary', back = here + '?state=' + (state === 'trial' ? 'trial' : 'open') + '#none';
+  say('about', '한칸일기로 돌아가면 하던 일이 이어져요.');
+  at('open').href = 'intent://login?installed=1#Intent;scheme=' + scheme + ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+  at('open').hidden = false;
+  at('none').hidden = !failed;
+  // 저절로 여는 것을 막는 브라우저가 있어 단추를 함께 둔다. 모르는 값이면 누를 때까지 기다린다.
+  if (!failed && (state === 'open' || state === 'trial')) location.href = scheme + '://login?installed=1';
+})();
+</script>
+</body>
+</html>
