@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0"><b>Windows용 받기</b></a>
-  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.2"><b>안드로이드용 받기</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.3"><b>안드로이드용 받기</b></a>
   &nbsp;·&nbsp; <a href="docs/windows.md">설치 안내</a>
   &nbsp;·&nbsp; <a href="#업데이트-이력">업데이트 이력</a>
   &nbsp;·&nbsp; <a href="#자주-묻는-질문">자주 묻는 질문</a>
@@ -21,7 +21,7 @@
 | 기기 | 지금 상태 | 받는 곳 |
 | :-- | :-- | :-- |
 | **Windows** 10(1809 이상), 11 | ✅ 쓸 수 있어요 | [Windows v0.2.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0) |
-| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.2.2 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.2) |
+| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.2.3 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.3) |
 | **iPhone (iOS)** | 📝 계획하고 있어요 | 아직 없어요 |
 | **새 PC 앱** | 📝 계획하고 있어요 | 아직 없어요 |
 
@@ -67,7 +67,7 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 ### 설치하기
 
-1. 휴대폰에서 [모바일 0.2.2](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.2)의 **Assets**에 있는 `.apk` 파일을 받으세요.
+1. 휴대폰에서 [모바일 0.2.3](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.3)의 **Assets**에 있는 `.apk` 파일을 받으세요.
 2. 받은 파일을 여세요. 안내가 나오면 파일을 연 앱에 설치를 허용하세요.
 3. 설치가 끝나면 **한칸일기**를 여세요.
 
@@ -80,6 +80,7 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 | 날짜 | 기기 | 버전 | 달라진 점 |
 | :-- | :-- | :-- | :-- |
+| 2026-12-28 | 안드로이드 | [모바일 0.2.3](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.3) | 그림 테마는 목록과 함께 볼 때도 달력 위에 그림이 보임 |
 | 2026-12-26 | 안드로이드 | [모바일 0.2.2](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.2) | 처음 한 번만 하는 GitHub 준비, 보관함을 만들지 못하면 자동으로 다시 하기, 새로 설치하면 "개인" 공간 하나로 시작 |
 | 2026-12-26 | 안드로이드 | [모바일 0.2.1](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.1) | 로그인하면 허락까지 이어 열기, 새 보관함을 앱에서 만들기 |
 | 2026-12-26 | 안드로이드 | [모바일 0.2.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.0) | 그림 테마 다섯 개, 큰 달력으로 시작, 달력 모양 고르기 |
