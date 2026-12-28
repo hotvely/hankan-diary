@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0"><b>Windows용 받기</b></a>
-  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.1"><b>안드로이드용 받기</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.4.0"><b>안드로이드용 받기</b></a>
   &nbsp;·&nbsp; <a href="docs/windows.md">설치 안내</a>
   &nbsp;·&nbsp; <a href="#업데이트-이력">업데이트 이력</a>
   &nbsp;·&nbsp; <a href="#자주-묻는-질문">자주 묻는 질문</a>
@@ -21,7 +21,7 @@
 | 기기 | 지금 상태 | 받는 곳 |
 | :-- | :-- | :-- |
 | **Windows** 10(1809 이상), 11 | ✅ 쓸 수 있어요 | [Windows v0.2.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0) |
-| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.3.1 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.1) |
+| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.4.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.4.0) |
 | **iPhone (iOS)** | 📝 계획하고 있어요 | 아직 없어요 |
 | **새 PC 앱** | 📝 계획하고 있어요 | 아직 없어요 |
 
@@ -61,6 +61,7 @@
 - 날짜 자리와 일정 표시를 고르는 달력 모양
 - 파일로 백업하고 다시 가져오기
 - 아래로 당겨서 바로 동기화
+- 함께 쓰는 사람이 일정을 바꾸면 알림(앱을 닫아 두어도 약 15분마다 확인)
 
 **다른 기기, 다른 사람과 함께 쓰기**
 
@@ -68,7 +69,7 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 ### 설치하기
 
-1. 휴대폰에서 [모바일 0.3.1](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.1)의 **Assets**에 있는 `.apk` 파일을 받으세요.
+1. 휴대폰에서 [모바일 0.4.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.4.0)의 **Assets**에 있는 `.apk` 파일을 받으세요.
 2. 받은 파일을 여세요. 안내가 나오면 파일을 연 앱에 설치를 허용하세요.
 3. 설치가 끝나면 **한칸일기**를 여세요.
 
@@ -81,6 +82,7 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 | 날짜 | 기기 | 버전 | 달라진 점 |
 | :-- | :-- | :-- | :-- |
+| 2026-12-28 | 안드로이드 | [모바일 0.4.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.4.0) | 함께 쓰는 사람이 바꾼 일정 알림, 앱을 닫아 두어도 확인, 보고 있을 때 15초마다 맞추기 |
 | 2026-12-28 | 안드로이드 | [모바일 0.3.1](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.1) | 날씨 테마에 지역과 지금 기온 보이기, 현재 위치로 지역 찾기 |
 | 2026-12-28 | 안드로이드 | [모바일 0.3.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.0) | 지금 날씨를 따라 바뀌는 날씨 테마, 날짜 옆 날씨 아이콘 |
 | 2026-12-28 | 안드로이드 | [모바일 0.2.3](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.3) | 그림 테마는 목록과 함께 볼 때도 달력 위에 그림이 보임 |
@@ -98,6 +100,7 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 - 저장소를 연결하면 **내 GitHub 저장소**에도 저장돼요. Windows 앱에서는 GitLab도 쓸 수 있어요. 꼭 비공개 저장소를 쓰세요.
 - 안드로이드에서 Google 백업을 켜 두었다면 일정이 그 백업에 들어갈 수 있어요. 로그인 정보는 들어가지 않아요.
 - 안드로이드에서 날씨를 켜면 지역의 이름만 날씨 전달 프로그램(Cloudflare)에 보내고 기상청 날씨를 받아요. 일정, 계정, 휴대폰의 위치는 보내지 않아요. "현재 위치로"를 켜면 대략적인 위치로 가까운 지역을 찾는데, 휴대폰 안에서만 찾고 위치는 저장하지 않아요. 날씨를 쓰지 않으면 연결하지 않아요.
+- 안드로이드에서 함께 쓰는 공간이 있고 일정 알림이나 바뀐 일정 알림을 켜 두었다면, 앱을 닫아 두어도 약 15분마다 GitHub에서 바뀐 일정을 확인해요. 설정에서 끌 수 있어요.
 - Windows 앱은 하루에 한 번 이 페이지에 새 버전이 있는지 확인해요. 일정이나 계정 정보는 보내지 않고, 설정에서 끌 수 있어요.
 
 ## 자주 묻는 질문
