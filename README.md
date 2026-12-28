@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0"><b>Windows용 받기</b></a>
-  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.3"><b>안드로이드용 받기</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.0"><b>안드로이드용 받기</b></a>
   &nbsp;·&nbsp; <a href="docs/windows.md">설치 안내</a>
   &nbsp;·&nbsp; <a href="#업데이트-이력">업데이트 이력</a>
   &nbsp;·&nbsp; <a href="#자주-묻는-질문">자주 묻는 질문</a>
@@ -21,7 +21,7 @@
 | 기기 | 지금 상태 | 받는 곳 |
 | :-- | :-- | :-- |
 | **Windows** 10(1809 이상), 11 | ✅ 쓸 수 있어요 | [Windows v0.2.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0) |
-| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.2.3 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.3) |
+| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.3.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.0) |
 | **iPhone (iOS)** | 📝 계획하고 있어요 | 아직 없어요 |
 | **새 PC 앱** | 📝 계획하고 있어요 | 아직 없어요 |
 
@@ -56,7 +56,8 @@
 
 - 월간, 주간, 일간으로 바꿔 보는 달력
 - 반복 일정, 알림, D-day
-- 단색 테마 네 개와 그림 테마 다섯 개, 글꼴 고르기
+- 단색 테마 네 개와 그림 테마 여섯 개, 글꼴 고르기
+- 지금 날씨를 따라 바뀌는 날씨 테마와 날짜 옆 날씨 아이콘(자료: 기상청)
 - 날짜 자리와 일정 표시를 고르는 달력 모양
 - 파일로 백업하고 다시 가져오기
 - 아래로 당겨서 바로 동기화
@@ -67,7 +68,7 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 ### 설치하기
 
-1. 휴대폰에서 [모바일 0.2.3](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.3)의 **Assets**에 있는 `.apk` 파일을 받으세요.
+1. 휴대폰에서 [모바일 0.3.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.0)의 **Assets**에 있는 `.apk` 파일을 받으세요.
 2. 받은 파일을 여세요. 안내가 나오면 파일을 연 앱에 설치를 허용하세요.
 3. 설치가 끝나면 **한칸일기**를 여세요.
 
@@ -80,6 +81,7 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 | 날짜 | 기기 | 버전 | 달라진 점 |
 | :-- | :-- | :-- | :-- |
+| 2026-12-28 | 안드로이드 | [모바일 0.3.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.0) | 지금 날씨를 따라 바뀌는 날씨 테마, 날짜 옆 날씨 아이콘 |
 | 2026-12-28 | 안드로이드 | [모바일 0.2.3](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.3) | 그림 테마는 목록과 함께 볼 때도 달력 위에 그림이 보임 |
 | 2026-12-26 | 안드로이드 | [모바일 0.2.2](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.2) | 처음 한 번만 하는 GitHub 준비, 보관함을 만들지 못하면 자동으로 다시 하기, 새로 설치하면 "개인" 공간 하나로 시작 |
 | 2026-12-26 | 안드로이드 | [모바일 0.2.1](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.2.1) | 로그인하면 허락까지 이어 열기, 새 보관함을 앱에서 만들기 |
@@ -91,9 +93,10 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 ## 내 일정은 어디에 저장되나요?
 
-- 기본은 **내 기기 안**이에요. 회원 가입이 없고, 한칸일기가 따로 운영하는 서버도 없어요.
+- 기본은 **내 기기 안**이에요. 회원 가입이 없고, 일정을 보관하는 한칸일기 서버도 없어요.
 - 저장소를 연결하면 **내 GitHub 저장소**에도 저장돼요. Windows 앱에서는 GitLab도 쓸 수 있어요. 꼭 비공개 저장소를 쓰세요.
 - 안드로이드에서 Google 백업을 켜 두었다면 일정이 그 백업에 들어갈 수 있어요. 로그인 정보는 들어가지 않아요.
+- 안드로이드에서 날씨를 켜면 고른 지역의 이름만 날씨 전달 프로그램(Cloudflare)에 보내고 기상청 날씨를 받아요. 일정, 계정, 휴대폰의 위치는 보내지 않아요. 날씨를 쓰지 않으면 연결하지 않아요.
 - Windows 앱은 하루에 한 번 이 페이지에 새 버전이 있는지 확인해요. 일정이나 계정 정보는 보내지 않고, 설정에서 끌 수 있어요.
 
 ## 자주 묻는 질문
