@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0"><b>Windows용 받기</b></a>
-  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.4.0"><b>안드로이드용 받기</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.5.0"><b>안드로이드용 받기</b></a>
   &nbsp;·&nbsp; <a href="docs/windows.md">설치 안내</a>
   &nbsp;·&nbsp; <a href="#업데이트-이력">업데이트 이력</a>
   &nbsp;·&nbsp; <a href="#자주-묻는-질문">자주 묻는 질문</a>
@@ -21,7 +21,7 @@
 | 기기 | 지금 상태 | 받는 곳 |
 | :-- | :-- | :-- |
 | **Windows** 10(1809 이상), 11 | ✅ 쓸 수 있어요 | [Windows v0.2.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/v0.2.0) |
-| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.4.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.4.0) |
+| **안드로이드** 8.0 이상 | ✅ 쓸 수 있어요 | [모바일 0.5.0 받기](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.5.0) |
 | **iPhone (iOS)** | 📝 계획하고 있어요 | 아직 없어요 |
 | **새 PC 앱** | 📝 계획하고 있어요 | 아직 없어요 |
 
@@ -56,7 +56,7 @@
 
 - 월간, 주간, 일간으로 바꿔 보는 달력
 - 반복 일정, 알림, D-day
-- 단색 테마 네 개와 그림 테마 여섯 개, 글꼴 고르기
+- 단색 테마 네 개와 계절마다 바뀌는 수채화를 포함한 그림 테마 아홉 개, 글꼴 고르기
 - 지금 날씨를 따라 바뀌는 날씨 테마와 날짜 옆 날씨 아이콘(자료: 기상청)
 - 날짜 자리와 일정 표시를 고르는 달력 모양
 - 파일로 백업하고 다시 가져오기
@@ -65,11 +65,11 @@
 
 **다른 기기, 다른 사람과 함께 쓰기**
 
-GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신저로 초대장을 보내면 받은 사람도 GitHub로 로그인하고 "참여하기"를 눌러 함께 쓸 수 있어요. 초대장은 약 8시간 동안 쓸 수 있어요. 그동안은 초대장을 가진 사람이 공간에 들어올 수 있으니, 함께 쓸 사람에게만 보내세요. GitLab 연결은 준비하고 있어요.
+GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신저로 초대장을 보내면 받은 사람도 GitHub로 로그인하고 "참여하기"를 눌러 함께 쓸 수 있어요. 초대장은 약 8시간 동안 쓸 수 있어요. 그동안은 초대장을 가진 사람이 공간에 들어올 수 있으니, 함께 쓸 사람에게만 보내세요. GitLab과 구글 드라이브 연결은 준비하고 있어요.
 
 ### 설치하기
 
-1. 휴대폰에서 [모바일 0.4.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.4.0)의 **Assets**에 있는 `.apk` 파일을 받으세요.
+1. 휴대폰에서 [모바일 0.5.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.5.0)의 **Assets**에 있는 `.apk` 파일을 받으세요.
 2. 받은 파일을 여세요. 안내가 나오면 파일을 연 앱에 설치를 허용하세요.
 3. 설치가 끝나면 **한칸일기**를 여세요.
 
@@ -82,6 +82,7 @@ GitHub로 로그인하면 앱이 비공개 저장소를 만들어 줘요. 메신
 
 | 날짜 | 기기 | 버전 | 달라진 점 |
 | :-- | :-- | :-- | :-- |
+| 2026-12-29 | 안드로이드 | [모바일 0.5.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.5.0) | 새 그림 테마 세 개(벚꽃 골목, 벚꽃 골목의 저녁, 계절마다 바뀌는 수채화 사계절) |
 | 2026-12-28 | 안드로이드 | [모바일 0.4.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.4.0) | 함께 쓰는 사람이 바꾼 일정 알림, 앱을 닫아 두어도 확인, 보고 있을 때 15초마다 맞추기 |
 | 2026-12-28 | 안드로이드 | [모바일 0.3.1](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.1) | 날씨 테마에 지역과 지금 기온 보이기, 현재 위치로 지역 찾기 |
 | 2026-12-28 | 안드로이드 | [모바일 0.3.0](https://github.com/hotvely/hankan-diary/releases/tag/mobile-v0.3.0) | 지금 날씨를 따라 바뀌는 날씨 테마, 날짜 옆 날씨 아이콘 |
