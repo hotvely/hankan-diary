@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha256-XOlA4G7CYRqUSzWydAyPGL4SiZMHXKa31uNJwUwW/J8='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="일정과 기념일, D-day를 한곳에서 보는 한국어 캘린더 앱">
+<title>한칸일기</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f8;--card:#fff;--text:#162039;--faint:#5b6477;--main:#1b2b4b;--on:#fff;--edge:#d5d9e2;--link:#1d4ed8}
+@media(prefers-color-scheme:dark){:root{--bg:#11151d;--card:#1b212c;--text:#eef1f7;--faint:#a5aec0;--main:#dfe7f8;--on:#162039;--edge:#3a4354;--link:#9dbbff}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:32px 28px;border-radius:24px;background:var(--card)}
+@media(max-width:480px){body{padding:12px}main{padding:24px 18px}}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.head img{width:56px;height:56px;border-radius:14px}
+h1{margin:0;font-size:28px;line-height:1.35}
+h2{margin:36px 0 8px;font-size:20px;line-height:1.4}
+h3{margin:20px 0 4px;font-size:16px}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:22px}
+li{margin:4px 0}
+.faint{color:var(--faint);font-size:15px}
+a{color:var(--link)}
+a.button{display:inline-flex;align-items:center;min-height:48px;margin:8px 8px 8px 0;padding:8px 20px;border:1px solid var(--edge);border-radius:16px;color:var(--text);font-weight:600;text-decoration:none}
+a.button.main{border-color:transparent;background:var(--main);color:var(--on)}
+img.shot{display:block;width:100%;height:auto;margin:16px 0;border-radius:16px}
+:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--edge)}
+</style>
+</head>
+<body>
+<main>
+<div class="head"><img src="site/icon.png" alt="" width="56" height="56"><h1>한칸일기</h1></div>
+<p>일정과 기념일, D-day를 한곳에서 보는 한국어 캘린더 앱이에요. 혼자 써도 되고, 부부나 가족처럼 가까운 사람과 함께 써도 돼요.</p>
+<a class="button main" href="https://github.com/hotvely/hankan-diary/releases/latest">안드로이드용 받기</a>
+<a class="button" href="https://github.com/hotvely/hankan-diary">자세한 안내</a>
+<img class="shot" src="site/android.jpg" alt="한칸일기 안드로이드 앱의 달력 화면 네 가지" width="1400" height="775">
+<h2>할 수 있는 일</h2>
+<ul>
+<li>월간, 주간, 일간 달력으로 일정 보기</li>
+<li>반복 일정, 여러 날 일정, 기념일과 D-day</li>
+<li>일정이 다가오면 알림</li>
+<li>계절과 날씨에 따라 바뀌는 테마</li>
+<li>공간을 만들어 다른 기기, 다른 사람과 일정 함께 쓰기</li>
+</ul>
+<h2>일정은 어디에 저장되나요?</h2>
+<p>기본은 내 휴대폰 안이에요. 함께 쓰는 공간은 <b>내 계정의 저장소</b>에 저장해요. 일정을 보관하는 한칸일기 서버는 없어요.</p>
+<ul>
+<li><b>GitHub</b>: 앱이 만든 비공개 저장소에 저장해요.</li>
+<li><b>구글 드라이브</b>: 앱이 내 드라이브에 만든 파일 하나에 저장해요. 공개용 앱에서는 준비 중이고, 다음 버전에서 열 예정이에요.</li>
+</ul>
+<h2>구글 드라이브 권한을 쓰는 까닭</h2>
+<p>구글 드라이브에 공간을 만들면, 일정을 담은 파일을 만들고 읽고 고치기 위해 드라이브 권한이 필요해요. 한칸일기는 <b>앱이 만든 파일과 사용자가 직접 고른 파일만</b> 볼 수 있어요. 드라이브의 다른 파일은 볼 수 없어요. 초대하면 적은 이메일의 계정에만 그 파일을 공유해요.</p>
+<h2 lang="en">About this app</h2>
+<p lang="en">Hankan Diary (한칸일기) is a Korean calendar app for Android. It keeps events, anniversaries and D-day counts, and lets people share a calendar space with family. If you choose Google Drive for a space, the app uses the <code>drive.file</code> permission to create, read and update one calendar file in your own Drive, and to share that file with the people you invite. It cannot see your other Drive files.</p>
+<footer class="faint"><a href="https://hotvely.github.io/hankan-diary/privacy/">개인정보처리방침 (Privacy Policy)</a> · <a href="https://github.com/hotvely/hankan-diary/issues/new/choose">의견 보내기</a></footer>
+</main>
+</body>
+</html>
